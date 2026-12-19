@@ -1,0 +1,56 @@
+name: Publish Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Stage the existing static site and browser demo
+        run: |
+          mkdir _site
+          git archive HEAD -- . ':(exclude).github' | tar -x -C _site
+          for file in _site/fight-for-me/*.js; do node --check "$file"; done
+          test -f _site/serveUp/index.html
+          test -f _site/index.html
+      - name: Insert the dedicated public browser identifier into the artifact
+        env:
+          APP_KEY: ${{ secrets.YVP_DEMO_APP_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path('_site/fight-for-me/bible.js')
+          key = os.environ['APP_KEY'].strip()
+          marker = "'__YVP_DEMO_APP_KEY__'"
+          source = path.read_text()
+          assert key and source.count(marker) == 1
+          path.write_text(source.replace(marker, json.dumps(key)))
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#000000">
+  <title>Scripture Fights for Me</title>
+  <link rel="icon" href="assets/keep.svg">
+  <link rel="preload" as="image" href="assets/parchment.svg">
+  <link rel="preload" as="font" href="assets/CormorantGaramond.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="fortress.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="bible.js" defer></script>
+  <script src="player.js" defer></script>
+  <script src="personal.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="controls.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="chevron" viewBox="0 0 32 48"><path d="M26 4 6 24l20 20"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="external" viewBox="0 0 12 12"><path d="M5 0h7v1H5zM5 1h7v1H5zM9 2h3v1H9zM0 3h4v1H0zM8 3h4v1H8zM0 4h2v1H0zM7 4h2v1H7zM10 4h2v1H10zM0 5h2v1H0zM6 5h2v1H6zM10 5h2v1H10zM0 6h2v1H0zM5 6h2v1H5zM10 6h2v1H10zM0 7h2v1H0zM4 7h2v1H4zM0 8h2v1H0zM9 8h2v1H9zM0 9h2v1H0zM9 9h2v1H9zM0 10h11v1H0zM0 11h11v1H0z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  <symbol id="bible-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 17H6a2 2 0 0 0 0 4h14M4 19V5a2 2 0 0 1 2-2h14v14m-2 0v4M12 6v8m-3-5h6"/>
+  </symbol>
+  <symbol id="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+  </symbol>
+  <symbol id="book" viewBox="0 0 20 14">
+    <path fill="#c07641" d="M0 2h20v11h-8v1H8v-1H0z"/>
+    <path fill="#ffdb82" d="M1 1h7v1h4V1h7v11h-7v1H8v-1H1z"/>
+    <path fill="#fff2bc" d="M2 0h6v1h1v10H8v-1H2zM18 0h-6v1h-1v10h1v-1h6z"/>
+    <path fill="#995037" d="M9 2h2v10H9zM3 3h4v1H3zm0 2h5v1H3zm0 2h3v1H3zm10-4h4v1h-4zm-1 2h5v1h-5zm1 2h3v1h-3z"/>
+  </symbol>
+</svg>
+<main class="overview">
+  <section class="scene" aria-label="Trial selection">
+    <div id="vista">
+      <canvas id="storm" aria-hidden="true"></canvas>
+      <div class="trial-heading">
+        <h1 id="title" aria-live="polite">Fear</h1>
+      </div>
+    </div>
+    <div class="topbar">
+      <header>
+        <h1 class="brand">Scripture Fights for Me</h1>
+        <button id="find" aria-label="Search" aria-expanded="false" aria-controls="search-bar"><svg><use href="#search"/></svg><span>Search</span></button>
+        <button id="choose" aria-label="Back to trials"><svg><use href="#arrow"/></svg>Back</button>
+        <button id="add" aria-label="Add a trial or verse" aria-haspopup="dialog" disabled><svg><use href="#plus"/></svg><span>Add</span></button>
+      </header>
+      <label class="search" id="search-bar" hidden><svg><use href="#search"/></svg><input id="filter" type="search" placeholder="Find a trial" aria-label="Find a trial" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div id="library">
+      <div id="options" role="group" aria-label="All trials"><noscript>Enable JavaScript to browse the trial library.</noscript></div>
+      <a id="about" href="#details" aria-haspopup="dialog">Sources and privacy</a>
+      <p id="error" role="alert" hidden>The library couldn’t load. <a href="./">Try again</a></p>
+    </div>
+    <div class="trial">
+      <button class="step" id="back" aria-label="Previous trial"><svg><use href="#chevron"/></svg></button>
+      <button class="step" id="forward" aria-label="Next trial"><svg class="right"><use href="#chevron"/></svg></button>
+    </div>
+  </section>
+  <section class="desk" aria-label="Passages">
+    <div class="divider" aria-hidden="true"><div><svg viewBox="0 0 20 14"><use href="#book"/></svg></div></div>
+    <div id="hope">
+      <div id="hope-content" hidden>
+        <p id="hope-text"></p>
+        <a id="hope-link" target="_blank" rel="noopener noreferrer"></a>
+        <p id="hope-credit"></p>
+      </div>
+      <button id="hope-retry" hidden>Reload verse</button>
+    </div>
+    <div id="scrolls"></div>
+    <div id="pages" aria-label="Scroll pages" hidden>
+      <button id="earlier" aria-label="Previous scrolls"><svg><use href="#arrow"/></svg></button>
+      <span id="position" aria-live="polite"></span>
+      <button id="later" aria-label="Next scrolls"><svg class="right"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="reader" hidden>
+      <div class="reader-tools left-tools">
+        <button id="return" aria-label="Scrolls"><svg><use href="#arrow"/></svg>Scrolls</button>
+        <button id="settings" aria-label="Settings" aria-haspopup="dialog"><svg><use href="#sliders"/></svg><span>Settings</span></button>
+      </div>
+      <div class="reader-tools right-tools">
+        <button id="version" aria-haspopup="dialog" aria-label="Bible version, NIV"><svg><use href="#bible-icon"/></svg><span>NIV</span></button>
+        <button id="listen" hidden><svg><use href="#play"/></svg><span>Listen</span></button>
+      </div>
+      <nav id="verse-nav" aria-label="Passages for this trial">
+        <button id="prev-verse"><svg><use href="#arrow"/></svg><span></span></button>
+        <h2 id="reference"><span id="verse-name"></span></h2>
+        <button id="next-verse"><span></span><svg class="right"><use href="#arrow"/></svg></button>
+      </nav>
+      <div class="verse-stage">
+        <div id="passage" tabindex="0" role="region" aria-labelledby="reference" aria-description="Tap anywhere or press Enter or Space for the next word." aria-keyshortcuts="Enter Space" aria-live="polite"></div>
+      </div>
+      <div class="actions">
+        <button id="retry" hidden>Try again</button>
+        <button id="amen" hidden>Amen</button>
+        <span id="hit" role="status"></span>
+      </div>
+      <footer>
+        <div class="source-links">
+          <a id="context" target="_blank" rel="noopener noreferrer">YouVersion <svg><use href="#external"/></svg></a>
+          <button id="audio-info" aria-haspopup="dialog" hidden>Audio credits</button>
+        </div>
+        <p id="credit"></p>
+      </footer>
+    </div>
+  </section>
+</main>
+<div id="read-prompt" role="status" hidden><span><strong>Tap</strong><br>as you read and pray</span></div>
+<dialog id="versions" aria-labelledby="versions-title">
+  <div class="modal-top">
+    <button data-close aria-label="Close versions"><svg><use href="#close"/></svg></button>
+    <h2 id="versions-title">English Bibles</h2>
+  </div>
+  <div class="version-picker">
+    <button id="versions-back" aria-label="Earlier versions"><svg><use href="#arrow"/></svg></button>
+    <div id="version-strip" role="group" aria-label="English versions"></div>
+    <button id="versions-forward" aria-label="More versions"><svg class="right"><use href="#arrow"/></svg></button>
+  </div>
+  <p id="version-status" role="status"></p>
+</dialog>
+<dialog id="styles" aria-labelledby="styles-title">
+  <div class="modal-top">
+    <button data-close aria-label="Close settings"><svg><use href="#close"/></svg></button>
+    <h2 id="styles-title">Button style</h2>
+  </div>
+  <div id="style-options"></div>
+  <template id="style-option">
+    <button>
+      <span class="style-name"></span>
+      <span class="style-sample" aria-hidden="true">
+        <span class="paddle"><svg><use href="#arrow"/></svg></span>
+        <span class="amen-sample">Amen</span>
+        <span class="paddle"><svg class="right"><use href="#arrow"/></svg></span>
+      </span>
+    </button>
+  </template>
+</dialog>
+<dialog id="recording" aria-labelledby="recording-title">
+  <div class="modal-top">
+    <button data-close aria-label="Close audio credits"><svg><use href="#close"/></svg></button>
+    <h2 id="recording-title">Audio credits</h2>
+  </div>
+  <div class="notes"><p id="audio-credit"></p></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editor-title">
+  <div class="modal-top">
+    <button data-close aria-label="Close editor"><svg><use href="#close"/></svg></button>
+    <h2 id="editor-title">Add a scroll</h2>
+  </div>
+  <form id="custom" autocomplete="off">
+    <label>Trial
+      <input id="trial-input" list="trial-names" maxlength="36" placeholder="Choose one or name your own" required spellcheck="false" dir="auto">
+    </label>
+    <datalist id="trial-names"></datalist>
+    <label>Verse reference
+      <input id="verse-input" maxlength="54" placeholder="John 3:16 or Psalm 23:1–3" required spellcheck="false" enterkeyhint="done">
+    </label>
+    <p class="privacy">Names and references are saved in this browser. Only the passage reference goes to YouVersion for lookup.</p>
+    <p id="custom-error" role="alert" hidden></p>
+    <button id="save" type="submit">Save scroll</button>
+  </form>
+  <details id="saved" hidden>
+    <summary>My scrolls</summary>
+    <ul id="my-scrolls"></ul>
+  </details>
+</dialog>
+<dialog id="details" aria-labelledby="details-title">
+  <div class="modal-top">
+    <button data-close aria-label="Close details"><svg><use href="#close"/></svg></button>
+    <h2 id="details-title">About the scrolls</h2>
+  </div>
+  <div class="notes">
+    <p>Swipe through the trial list or use Search. Select a trial to see its scrolls. Choose a scroll to begin. Use the Bible button above Listen to switch English versions. Listen appears when a matching YouVersion recording is available. Settings changes the button style. The first word lights up after the reading prompt. Tap anywhere on the reading screen to advance one word at a time. Use the arrows beside the reference for the previous or next passage in the same trial. They wrap around and preserve the scene. During narration, the entire passage turns yellow. The tower crumbles as the sun rises. Tap Amen at any point to finish bringing down the tower, reveal the cross and fade the page to white. Audio can keep playing. Use Scrolls or Escape to return. The YouVersion link opens the passage in a new tab.</p>
+    <p>The trial and passage pairings draw on community votes in the <a href="https://www.openbible.info/topics/" target="_blank" rel="noopener noreferrer">OpenBible.info Topical Bible</a>. We selected, regrouped and relabeled entries and adjusted verse ranges from its December 14, 2026 <a href="https://a.openbible.info/data/topic-scores.zip">index</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+    <p>Your own trials come first. Anxiety leads the built-in list because it was among the <a href="https://www.youversion.com/news/anxiety-hope-and-healing-youversion-reveals-what-the-world-is-searching-for-in-the-bible-this-year" target="_blank" rel="noopener noreferrer">top Bible App searches</a>. Next come five experiences in <a href="https://www.gallup.com/405494/indicator-global-emotional-wellbeing.aspx" target="_blank" rel="noopener noreferrer">Gallup’s worldwide survey</a>, ordered by how often people reported them. The rest follow <a href="https://a.openbible.info/data/topic-votes.txt" target="_blank" rel="noopener noreferrer">OpenBible topic votes</a>, a measure of interest that can differ from how common a struggle is.</p>
+    <p>Read each passage in context. There is no score, diagnosis or promise of recovery. Some trials involve adult themes.</p>
+    <p>Use Add to save a verse under an existing trial or create a new one. Anyone using this browser profile can see your saved names and references. To remove them, open Add and expand My scrolls. The app does not save the text or audio.</p>
+    <p>The demo remembers your button style in this browser. It saves no reading history. The overview loads a single verse from the YouVersion Platform. Opening a scroll requests its passage and publisher notice. The version picker requests the English catalog. The reader checks YouVersion for a matching recording and verse timings. Only Listen starts streaming audio. Trial names and searches stay in the browser. External links open sites with their own privacy practices.</p>
+    <p class="credits">An independent demo from <a href="mailto:biblelabs.dev@gmail.com">Bibleinator Labs</a>. No affiliation with YouVersion or Life.Church.</p>
+    <a class="data" href="trials.json" download>Download the reference database (JSON)</a>
+  </div>
+</dialog>
+</body>
+</html>
