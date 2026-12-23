@@ -7,7 +7,7 @@ import sys
 
 source, output = map(Path, sys.argv[1:])
 files = """
-index.html style.css app.js bible.js controls.js fortress.js personal.js player.js scene.js
+index.html style.css app.js bible.js controls.js fortress.js links.js personal.js player.js scene.js
 books.json trials.json assets/CormorantGaramond-LICENSE.txt assets/CormorantGaramond.ttf
 assets/keep.svg assets/parchment.svg
 """.split()
